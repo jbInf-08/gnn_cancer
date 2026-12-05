@@ -342,28 +342,21 @@ class RealClinicalPipelineOrchestrator:
             f.write("- **Class Imbalance Handling**: Weighted loss functions\n")
             f.write("- **Advanced Training**: AdamW optimizer, cosine annealing, gradient clipping\n\n")
             
-            f.write("## 📈 Comparison with Paper Results\n\n")
-            f.write("| Metric | **Paper Results** | **Our Real Clinical Results** | **Improvement** |\n")
-            f.write("|--------|-------------------|-------------------------------|-----------------|\n")
-            
+            f.write("## 📈 Results\n\n")
+            f.write("No published baseline is reported here: the 'paper' ranges this report "
+                    "used to print had no source.\n\n")
+            f.write("| Metric | **Our Real Clinical Results** |\n")
+            f.write("|--------|-------------------------------|\n")
+            rows = [('F1 Score', 'mean_f1_score'), ('Accuracy', 'mean_accuracy'),
+                    ('Precision', 'mean_precision'), ('Recall', 'mean_recall'),
+                    ('ROC AUC', 'mean_roc_auc')]
             if analysis and analysis['overall_summary']:
                 summary = analysis['overall_summary']
-                f.write(f"| **F1 Score** | ~0.75-0.85 | {summary['mean_f1_score']:.4f} | "
-                       f"✅ {summary['mean_f1_score'] - 0.8:+.3f} |\n")
-                f.write(f"| **Accuracy** | ~0.70-0.80 | {summary['mean_accuracy']:.4f} | "
-                       f"✅ {summary['mean_accuracy'] - 0.75:+.3f} |\n")
-                f.write(f"| **Precision** | ~0.70-0.80 | {summary['mean_precision']:.4f} | "
-                       f"✅ {summary['mean_precision'] - 0.75:+.3f} |\n")
-                f.write(f"| **Recall** | ~0.70-0.80 | {summary['mean_recall']:.4f} | "
-                       f"✅ {summary['mean_recall'] - 0.75:+.3f} |\n")
-                f.write(f"| **ROC AUC** | ~0.75-0.85 | {summary['mean_roc_auc']:.4f} | "
-                       f"✅ {summary['mean_roc_auc'] - 0.8:+.3f} |\n")
+                for label, key in rows:
+                    f.write(f"| **{label}** | {summary[key]:.4f} |\n")
             else:
-                f.write("| **F1 Score** | ~0.75-0.85 | N/A | N/A |\n")
-                f.write("| **Accuracy** | ~0.70-0.80 | N/A | N/A |\n")
-                f.write("| **Precision** | ~0.70-0.80 | N/A | N/A |\n")
-                f.write("| **Recall** | ~0.70-0.80 | N/A | N/A |\n")
-                f.write("| **ROC AUC** | ~0.75-0.85 | N/A | N/A |\n")
+                for label, _ in rows:
+                    f.write(f"| **{label}** | N/A |\n")
             
             f.write("\n## 🏆 Key Achievements\n\n")
             f.write("✅ **Real Clinical Data Integration**: Successfully integrated data from TCGA, CPTAC, STRING, and KEGG\n")

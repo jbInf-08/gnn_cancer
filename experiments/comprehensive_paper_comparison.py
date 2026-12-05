@@ -17,30 +17,17 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 def get_paper_results():
-    """Get the results from the research paper"""
-    return {
-        'GCN': {
-            'accuracy': 0.918,
-            'precision': 0.921,
-            'recall': 0.917,
-            'f1_score': 0.919,
-            'test_loss': 0.215
-        },
-        'GraphSAGE': {
-            'accuracy': 0.938,
-            'precision': 0.934,
-            'recall': 0.928,
-            'f1_score': 0.931,
-            'test_loss': 0.187
-        },
-        'GAT': {
-            'accuracy': 0.954,
-            'precision': 0.956,
-            'recall': 0.952,
-            'f1_score': 0.954,
-            'test_loss': 0.146
-        }
-    }
+    """Published baseline for comparison; see experiments/external_baselines.py.
+
+    The hard-coded numbers that used to be here had no identifiable source and
+    were removed. This raises until a cited baseline is configured.
+    """
+    try:
+        from external_baselines import get_paper_baseline
+    except ImportError:
+        from experiments.external_baselines import get_paper_baseline
+    return get_paper_baseline()
+
 
 def load_our_results():
     """Load our comprehensive training results"""

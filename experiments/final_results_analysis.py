@@ -27,31 +27,17 @@ def load_balanced_results():
     return results
 
 def get_paper_results():
-    """Paper's published results"""
-    paper_results = {
-        'GCN': {
-            'precision': 0.921,
-            'recall': 0.917,
-            'f1': 0.919,
-            'accuracy': 0.918,
-            'test_loss': 0.215
-        },
-        'GraphSAGE': {
-            'precision': 0.934,
-            'recall': 0.928,
-            'f1': 0.931,
-            'accuracy': 0.938,
-            'test_loss': 0.187
-        },
-        'GAT': {
-            'precision': 0.956,
-            'recall': 0.952,
-            'f1': 0.954,
-            'accuracy': 0.954,
-            'test_loss': 0.146
-        }
-    }
-    return paper_results
+    """Published baseline for comparison; see experiments/external_baselines.py.
+
+    The hard-coded numbers that used to be here had no identifiable source and
+    were removed. This raises until a cited baseline is configured.
+    """
+    try:
+        from external_baselines import get_paper_baseline
+    except ImportError:
+        from experiments.external_baselines import get_paper_baseline
+    return get_paper_baseline()
+
 
 def create_final_comparison():
     """Create final comparison of all results"""

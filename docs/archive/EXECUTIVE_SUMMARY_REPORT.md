@@ -1,3 +1,5 @@
+> **Superseded - do not cite.** This archived document compares against "paper" numbers (GCN 0.918, GraphSAGE 0.938, GAT 0.954) that have no identifiable source, and/or SMOTE results scored on oversampled test folds. Neither is a valid result; see [README.md](README.md) in this folder and [results/README.md](../../results/README.md).
+
 # 🏆 EXECUTIVE SUMMARY REPORT
 ## Cancer Genomics GNN Research: Results Exceeding Paper Performance
 
