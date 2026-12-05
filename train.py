@@ -12,7 +12,6 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.loader import DataLoader
-from torch_geometric.utils import train_test_split_edges, dropout_adj, dropout_node
 from sklearn.metrics import (
     precision_recall_fscore_support, 
     accuracy_score, 
@@ -38,7 +37,6 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 import random
 from torch_geometric.data import Data
 from torch_geometric.nn import GCNConv, GATConv, SAGEConv
-from imblearn.over_sampling import SMOTE
 from collections import Counter
 import argparse
 from typing import Optional, Dict, Any, List, Union, Tuple
@@ -450,6 +448,9 @@ class ModelTrainer:
 
     def train_all_models(self):
         results = {}
+        # Models are created on self.device, so the graph must be there too.
+        # CI is CPU-only; on a CUDA machine this used to fail with a device mismatch.
+        self.data = self.data.to(self.device)
         for model_type in self.model_types:
             print(f"[INFO] Training model: {model_type}")
             if self.args.pretrain:

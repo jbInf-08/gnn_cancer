@@ -299,17 +299,17 @@ def main():
                     test_mask = torch.zeros(num_nodes, dtype=torch.bool)
                     train_mask[train_indices] = True
                     val_mask[val_indices] = True
-                                         test_mask[test_indices] = True
-                     model = get_enhanced_model(
-                         model_type,
-                         input_dim=num_features,
-                         hidden_dim=hidden_dim,
-                         output_dim=2,
-                         num_layers=3,  # Smaller model to fit in memory
-                         dropout=dropout,
-                         use_edge_attr=True,
-                         num_edge_types=8
-                     ).to(device)
+                    test_mask[test_indices] = True
+                    model = get_enhanced_model(
+                        model_type,
+                        input_dim=num_features,
+                        hidden_dim=hidden_dim,
+                        output_dim=2,
+                        num_layers=3,  # Smaller model to fit in memory
+                        dropout=dropout,
+                        use_edge_attr=True,
+                        num_edge_types=8
+                    ).to(device)
                     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
                     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode='max', factor=0.5, patience=5)
                     criterion = torch.nn.BCEWithLogitsLoss()
