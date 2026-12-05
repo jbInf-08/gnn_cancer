@@ -47,33 +47,17 @@ def extract_training_results():
     return our_results
 
 def get_paper_results():
-    """Get the research paper results."""
-    
-    paper_results = {
-        'GCN': {
-            'accuracy': 0.918,  # 91.8%
-            'precision': 0.921,
-            'recall': 0.917,
-            'f1_score': 0.919,
-            'test_loss': 0.215
-        },
-        'GraphSAGE': {
-            'accuracy': 0.938,  # 93.8%
-            'precision': 0.934,
-            'recall': 0.928,
-            'f1_score': 0.931,
-            'test_loss': 0.187
-        },
-        'GAT': {
-            'accuracy': 0.954,  # 95.4%
-            'precision': 0.956,
-            'recall': 0.952,
-            'f1_score': 0.954,
-            'test_loss': 0.146
-        }
-    }
-    
-    return paper_results
+    """Published baseline for comparison; see experiments/external_baselines.py.
+
+    The hard-coded numbers that used to be here had no identifiable source and
+    were removed. This raises until a cited baseline is configured.
+    """
+    try:
+        from external_baselines import get_paper_baseline
+    except ImportError:
+        from experiments.external_baselines import get_paper_baseline
+    return get_paper_baseline()
+
 
 def compare_results():
     """Compare our results with the paper results."""

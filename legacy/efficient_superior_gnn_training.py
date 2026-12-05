@@ -536,11 +536,8 @@ class EfficientSuperiorGNNTrainer:
         results_summary = {
             'training_parameters': self.training_params,
             'model_results': self.results,
-            'paper_comparison': {
-                'paper_gcn': {'accuracy': 0.918, 'precision': 0.921, 'recall': 0.917, 'f1_score': 0.919},
-                'paper_graphsage': {'accuracy': 0.938, 'precision': 0.934, 'recall': 0.928, 'f1_score': 0.931},
-                'paper_gat': {'accuracy': 0.954, 'precision': 0.956, 'recall': 0.952, 'f1_score': 0.954}
-            },
+            # Unsourced 'paper' numbers removed; see experiments/external_baselines.py
+            'paper_comparison': {},
             'improvements': {}
         }
         

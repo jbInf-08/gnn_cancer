@@ -90,6 +90,15 @@ model = get_model("GraphSAGE", in_channels=256, out_channels=2, hidden_channels=
 
 Regenerated images and checkpoints should stay under `results/` and are ignored from git; see `.gitignore`.
 
+## Status of results in this repository
+
+Read [`results/README.md`](results/README.md) before quoting any number from
+`results/`. In short: on the TCGA task the positive class is 0.26% of samples,
+so the 99.74% accuracy of the original runs equals always predicting the
+negative class (positive-class F1 0.40, PR-AUC 0.04-0.22); the SMOTE results
+were scored on oversampled test folds; and the "paper" baseline that earlier
+scripts compared against had no identifiable source and has been removed.
+
 ## Verifying quantitative claims
 
 ```bash
