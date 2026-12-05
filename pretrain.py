@@ -7,7 +7,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.data import Data
-from torch_geometric.utils import dropout_adj
+from torch_geometric.utils import dropout_edge
 from typing import Tuple
 from gnn_cancer.models.gnn_models import get_model
 
@@ -34,7 +34,7 @@ class GraphAugmentation:
     def augment(self, data: Data) -> Tuple[Data, Data]:
         return self._create_view(data), self._create_view(data)
     def _create_view(self, data: Data) -> Data:
-        edge_index, _ = dropout_adj(data.edge_index, p=self.edge_dropout)
+        edge_index, _ = dropout_edge(data.edge_index, p=self.edge_dropout)
         x = data.x.clone()
         node_mask = torch.rand(x.size(0)) > self.node_dropout
         x[~node_mask] = 0

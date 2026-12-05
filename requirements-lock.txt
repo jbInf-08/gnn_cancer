@@ -1,3 +1,5 @@
+# Environment recorded in 2025 (torch 2.0 / PyG 2.3). CI installs current
+# torch and torch-geometric instead; tests also pass on torch 2.5.1 + PyG 2.8.
 # Baseline lock-style pins for reproducible local setups.
 # Refresh with your preferred resolver (pip-tools/uv/poetry) when updating.
 torch==2.0.0
