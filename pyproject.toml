@@ -11,7 +11,7 @@ license = { text = "MIT" }
 requires-python = ">=3.9"
 authors = [{ name = "gnn_cancer contributors" }]
 dependencies = [
-    "torch>=2.0",
+    "torch>=2.0,<2.16",  # 2.16 removed torch.jit.script, which torch-geometric 2.8.1 still needs
     "torch-geometric>=2.3",
     "torch-scatter",
     "torch-sparse",
