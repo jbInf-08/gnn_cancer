@@ -4,12 +4,13 @@
 # If you need a flat requirements file without PEP 621, use pyproject.toml as the
 # source of truth, or:
 #
-#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install "torch<2.16" --index-url https://download.pytorch.org/whl/cpu
 #   pip install torch-geometric "torch-scatter" "torch-sparse"  # + PyG index if needed
 #   pip install pandas numpy scikit-learn networkx matplotlib seaborn tqdm requests
 #   pip install transformers wandb imbalanced-learn umap-learn shap lime xgboost biopython
 
-torch>=2.0
+# 2.16 removed torch.jit.script, which torch-geometric 2.8.1 still needs
+torch>=2.0,<2.16
 torch-geometric>=2.3
 pandas>=1.5
 numpy>=1.24
