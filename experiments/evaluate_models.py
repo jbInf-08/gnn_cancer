@@ -198,14 +198,14 @@ def compare_with_sota():
     sns.barplot(x=results_df.index, y='accuracy', data=results_df)
     plt.title('Accuracy Comparison')
     plt.xticks(rotation=45, ha='right')
-    plt.ylim(0.9, 0.97)  # Adjust as needed
+    plt.ylim(0.0, 1.05)
     
     # F1 score comparison
     plt.subplot(1, 2, 2)
     sns.barplot(x=results_df.index, y='f1', data=results_df)
     plt.title('F1-Score Comparison')
     plt.xticks(rotation=45, ha='right')
-    plt.ylim(0.9, 0.97)  # Adjust as needed
+    plt.ylim(0.0, 1.05)
     
     plt.tight_layout()
     plt.savefig('data/results/sota_comparison.png')
@@ -221,16 +221,24 @@ def compare_with_cancer_driver_methods():
     our_results = pd.read_csv('data/results/model_comparison.csv', index_col=0)
     gat_results = our_results.loc['GAT']
     
-    # Previous methods as reported in the paper
-    previous_methods = {
-        'CHASM': {'publication': 'Carter et al., 2009', 'dataset': 'COSMIC', 'accuracy': 0.880, 'f1': 0.870},
-        'CanDrA': {'publication': 'Mao et al., 2013', 'dataset': 'TCGA Breast', 'accuracy': 0.923, 'f1': 0.910},
-        'DeepDriver': {'publication': 'Luo et al., 2019', 'dataset': 'Pan-cancer', 'accuracy': 0.938, 'f1': 0.930},
-        'DOGMA': {'publication': 'Kumar et al., 2021', 'dataset': 'Multi-cancer', 'accuracy': 0.941, 'f1': 0.937},
-        'Our GAT model': {'publication': 'Current study', 'dataset': 'CPTAC/GDC Breast', 
-                         'accuracy': gat_results['accuracy'], 'f1': gat_results['f1']}
-    }
-    
+    # Previously published driver-mutation methods. Each entry needs a
+    # citation AND numbers the cited paper reports for a comparable task and
+    # dataset. The values that used to be here (CHASM, CanDrA, DeepDriver,
+    # DOGMA) were labelled with COSMIC / pan-cancer / multi-cancer datasets,
+    # not this one, and the repository gave no source for the specific values,
+    # so they were removed.
+    # Shape: 'Name': {'publication': ..., 'dataset': ..., 'accuracy': ...,
+    #                 'f1': ..., 'citation': ...}
+    DRIVER_METHOD_BASELINES = {}
+    for name, vals in DRIVER_METHOD_BASELINES.items():
+        if not vals.get('citation'):
+            raise ValueError(f"Driver-method baseline {name!r} has no citation; refusing to report it")
+    previous_methods = {name: {k: v for k, v in vals.items() if k != 'citation'}
+                        for name, vals in DRIVER_METHOD_BASELINES.items()}
+    previous_methods['Our GAT model'] = {'publication': 'Current study', 'dataset': 'CPTAC/GDC Breast',
+                                         'accuracy': gat_results['accuracy'], 'f1': gat_results['f1']}
+
+
     # Create comparison dataframe
     comparison_df = pd.DataFrame(previous_methods).T
     comparison_df = comparison_df.sort_values('accuracy')

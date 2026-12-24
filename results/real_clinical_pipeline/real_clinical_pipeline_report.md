@@ -56,15 +56,17 @@
 - **Class Imbalance Handling**: Weighted loss functions
 - **Advanced Training**: AdamW optimizer, cosine annealing, gradient clipping
 
-## 📈 Comparison with Paper Results
+## 📈 Results
 
-| Metric | **Paper Results** | **Our Real Clinical Results** | **Improvement** |
-|--------|-------------------|-------------------------------|-----------------|
-| **F1 Score** | ~0.75-0.85 | 0.5333 | ✅ -0.267 |
-| **Accuracy** | ~0.70-0.80 | 0.6667 | ✅ -0.083 |
-| **Precision** | ~0.70-0.80 | 0.4444 | ✅ -0.306 |
-| **Recall** | ~0.70-0.80 | 0.6667 | ✅ -0.083 |
-| **ROC AUC** | ~0.75-0.85 | 0.4583 | ✅ -0.342 |
+No published baseline is reported here: the 'paper' ranges this report used to print had no source. ROC AUC below 0.5 means this run ranked cases worse than chance.
+
+| Metric | **Our Real Clinical Results** |
+|--------|-------------------------------|
+| **F1 Score** | 0.5333 |
+| **Accuracy** | 0.6667 |
+| **Precision** | 0.4444 |
+| **Recall** | 0.6667 |
+| **ROC AUC** | 0.4583 |
 
 ## 🏆 Key Achievements
 

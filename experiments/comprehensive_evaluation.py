@@ -396,15 +396,9 @@ class ComprehensiveEvaluator:
         if paper_metrics:
             comparison = self.compare_with_paper(metrics, paper_metrics)
         else:
-            # Default paper metrics (example)
-            paper_metrics = {
-                'accuracy': 0.85,
-                'precision': 0.84,
-                'recall': 0.83,
-                'f1_score': 0.84,
-                'roc_auc': 0.90
-            }
-            comparison = self.compare_with_paper(metrics, paper_metrics)
+            # No baseline supplied: skip the comparison rather than invent one.
+            logger.info("No paper metrics supplied; skipping paper comparison.")
+            comparison = {}
         
         # Ablation study
         ablation_configs = {
@@ -449,14 +443,8 @@ def main():
         'y_proba': np.random.rand(1000, 2)
     }
     
-    # Paper metrics (replace with actual paper metrics)
-    paper_metrics = {
-        'accuracy': 0.85,
-        'precision': 0.84,
-        'recall': 0.83,
-        'f1_score': 0.84,
-        'roc_auc': 0.90
-    }
+    # Pass a cited baseline dict here to enable the comparison; None skips it.
+    paper_metrics = None
     
     results, report = evaluator.run_comprehensive_evaluation(model_results, paper_metrics)
     
