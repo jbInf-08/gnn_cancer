@@ -1,7 +1,6 @@
 from pathlib import Path
 from typing import List, Dict, Optional
 import json
-import kaggle
 from .base import BaseDataSource, DataType, DatasetInfo
 
 class KaggleDownloader(BaseDataSource):
@@ -92,6 +91,7 @@ class KaggleDownloader(BaseDataSource):
             self.logger.info(f"Downloading {dataset_path}...")
             
             # Use kaggle API to download
+            import kaggle  # lazy: the package authenticates on import
             kaggle.api.dataset_download_files(
                 dataset_path,
                 path=str(dest),

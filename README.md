@@ -51,9 +51,13 @@ python scripts/download_uuid_to_barcode.py --project TCGA-BRCA
 
 - **Public benchmark (no GDC download, no W&B key):** trains GCN, GraphSAGE, and GAT on the UCI Wisconsin breast-cancer set via scikit-learn, with a kNN graph:
   ```bash
-  python train.py --cancer_type BRCA --model GCN --data_source BENCHMARK --no-wandb --quiet --export-results results/reproducible_baseline_uwbc.json
+  CUDA_VISIBLE_DEVICES= python train.py --cancer_type BRCA --model GCN --data_source BENCHMARK --no-wandb --quiet --epochs 80 --patience 12 --export-results results/reproducible_baseline_uwbc.json
   ```
   Metrics are written to the JSON path you pass to `--export-results` (see `docs/UPDATED_PAPER.md`).
+  On CPU this regenerates the committed `results/reproducible_baseline_uwbc.json` exactly
+  (`CUDA_VISIBLE_DEVICES=` hides the GPU). On a CUDA GPU, non-deterministic kernels move
+  individual models by about one test case. The test split has 86 samples and the three
+  architectures are 6-7 errors apart, so this run does not rank them.
 
 - **TCGA / preprocessed graph** (optional; requires `WANDB_API_KEY` or `config/api_keys.json` unless you pass `--no-wandb`):
   ```bash
